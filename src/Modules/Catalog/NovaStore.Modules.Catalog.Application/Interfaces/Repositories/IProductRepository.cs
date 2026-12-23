@@ -35,6 +35,10 @@ public interface IProductRepository
         Guid? excludeVariantId = null,
         CancellationToken cancellationToken = default);
 
+    Task<bool> ExistsVariantByIdAsync(
+        Guid variantId,
+        CancellationToken cancellationToken = default);
+
     Task AddAsync(
         Product product,
         CancellationToken cancellationToken = default);

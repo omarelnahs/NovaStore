@@ -15,8 +15,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BuildingBlocks\NovaStore.BuildingBlocks\NovaStore.BuildingBlocks.csproj" />
     <ProjectReference Include="..\Modules\Catalog\NovaStore.Modules.Catalog.Application\NovaStore.Modules.Catalog.Application.csproj" />
     <ProjectReference Include="..\Modules\Catalog\NovaStore.Modules.Catalog.Infrastructure\NovaStore.Modules.Catalog.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Inventory\NovaStore.Modules.Inventory.Application\NovaStore.Modules.Inventory.Application.csproj" />
+    <ProjectReference Include="..\Modules\Inventory\NovaStore.Modules.Inventory.Infrastructure\NovaStore.Modules.Inventory.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

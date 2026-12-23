@@ -1,5 +1,5 @@
 
-using NovaStore.Modules.Catalog.Domain.Exceptions;
+using NovaStore.BuildingBlocks.Exceptions;
 
 namespace NovaStore.Modules.Catalog.Domain.Entities;
 

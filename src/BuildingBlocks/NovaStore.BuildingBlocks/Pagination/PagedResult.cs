@@ -1,4 +1,4 @@
-namespace NovaStore.Modules.Catalog.Application.DTOs.Common;
+namespace NovaStore.BuildingBlocks.Pagination;
 
 public sealed record PagedResult<T>(
     IReadOnlyList<T> Items,

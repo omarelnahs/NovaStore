@@ -1,6 +1,6 @@
-using NovaStore.Modules.Catalog.Application.DTOs.Common;
+using NovaStore.BuildingBlocks.Pagination;
 using NovaStore.Modules.Catalog.Application.DTOs.Products;
-using NovaStore.Modules.Catalog.Application.Exceptions;
+using NovaStore.BuildingBlocks.Exceptions;
 using NovaStore.Modules.Catalog.Application.Interfaces.Repositories;
 
 namespace NovaStore.Modules.Catalog.Application.Features.Products.Queries.GetAllProducts;

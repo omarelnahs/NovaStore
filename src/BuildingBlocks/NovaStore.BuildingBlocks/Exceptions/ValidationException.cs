@@ -1,4 +1,4 @@
-namespace NovaStore.Modules.Catalog.Application.Exceptions;
+namespace NovaStore.BuildingBlocks.Exceptions;
 
 public sealed class ValidationException : Exception
 {

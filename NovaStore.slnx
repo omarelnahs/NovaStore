@@ -2,15 +2,26 @@
   <Folder Name="/src/">
     <Project Path="src/NovaStore.Api/NovaStore.Api.csproj" />
   </Folder>
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/NovaStore.BuildingBlocks/NovaStore.BuildingBlocks.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/" />
   <Folder Name="/src/Modules/Catalog/">
     <Project Path="src/Modules/Catalog/NovaStore.Modules.Catalog.Application/NovaStore.Modules.Catalog.Application.csproj" />
     <Project Path="src/Modules/Catalog/NovaStore.Modules.Catalog.Domain/NovaStore.Modules.Catalog.Domain.csproj" />
     <Project Path="src/Modules/Catalog/NovaStore.Modules.Catalog.Infrastructure/NovaStore.Modules.Catalog.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Inventory/">
+    <Project Path="src/Modules/Inventory/NovaStore.Modules.Inventory.Application/NovaStore.Modules.Inventory.Application.csproj" />
+    <Project Path="src/Modules/Inventory/NovaStore.Modules.Inventory.Domain/NovaStore.Modules.Inventory.Domain.csproj" />
+    <Project Path="src/Modules/Inventory/NovaStore.Modules.Inventory.Infrastructure/NovaStore.Modules.Inventory.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/tests/Modules/" />
   <Folder Name="/tests/Modules/Catalog/">
     <Project Path="tests/Modules/Catalog/NovaStore.Modules.Catalog.UnitTests/NovaStore.Modules.Catalog.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Modules/Inventory/">
+    <Project Path="tests/Modules/Inventory/NovaStore.Modules.Inventory.UnitTests/NovaStore.Modules.Inventory.UnitTests.csproj" />
   </Folder>
 </Solution>

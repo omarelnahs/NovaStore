@@ -114,6 +114,17 @@ internal sealed class FakeProductRepository : IProductRepository
         return Task.FromResult(exists);
     }
 
+    public Task<bool> ExistsVariantByIdAsync(
+        Guid variantId,
+        CancellationToken cancellationToken = default)
+    {
+        var exists = Products
+            .SelectMany(p => p.Variants)
+            .Any(v => v.Id == variantId);
+
+        return Task.FromResult(exists);
+    }
+
     public Task AddAsync(
         Product product,
         CancellationToken cancellationToken = default)

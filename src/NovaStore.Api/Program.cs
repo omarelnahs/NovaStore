@@ -1,15 +1,21 @@
-
+using NovaStore.Api.Integration;
+using NovaStore.Api.Middleware;
 using NovaStore.Modules.Catalog.Application;
 using NovaStore.Modules.Catalog.Infrastructure;
-using NovaStore.Api.Middleware;
+using NovaStore.Modules.Inventory.Application;
+using NovaStore.Modules.Inventory.Application.Interfaces;
+using NovaStore.Modules.Inventory.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Application Layer
+// Catalog Module
 builder.Services.AddCatalogApplication();
-
-// Infrastructure Layer
 builder.Services.AddCatalogInfrastructure(builder.Configuration);
+
+// Inventory Module
+builder.Services.AddInventoryApplication();
+builder.Services.AddInventoryInfrastructure(builder.Configuration);
+builder.Services.AddScoped<IVariantExistenceChecker, CatalogVariantExistenceChecker>();
 
 // API Services
 builder.Services.AddControllers();

@@ -1,4 +1,4 @@
-namespace NovaStore.Modules.Catalog.Application.Interfaces;
+namespace NovaStore.BuildingBlocks.Persistence;
 
 public interface IUnitOfWork
 {

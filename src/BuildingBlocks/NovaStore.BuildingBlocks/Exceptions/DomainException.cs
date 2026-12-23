@@ -1,4 +1,4 @@
-namespace NovaStore.Modules.Catalog.Domain.Exceptions;
+namespace NovaStore.BuildingBlocks.Exceptions;
 
 public sealed class DomainException : Exception
 {

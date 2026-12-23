@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using NovaStore.Modules.Catalog.Application.DTOs.Categories;
-using NovaStore.Modules.Catalog.Application.DTOs.Common;
+using NovaStore.BuildingBlocks.Pagination;
 using NovaStore.Modules.Catalog.Application.Features.Categories.Commands.CreateCategory;
 using NovaStore.Modules.Catalog.Application.Features.Categories.Commands.UpdateCategory;
 using NovaStore.Modules.Catalog.Application.Features.Categories.Commands.ChangeCategoryStatus;

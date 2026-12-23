@@ -2,7 +2,7 @@ using NovaStore.Modules.Catalog.Application.Interfaces;
 
 namespace NovaStore.Modules.Catalog.UnitTests.Fakes;
 
-internal sealed class FakeUnitOfWork : IUnitOfWork
+internal sealed class FakeUnitOfWork : ICatalogUnitOfWork
 {
     public int SaveChangesCalls { get; private set; }
 

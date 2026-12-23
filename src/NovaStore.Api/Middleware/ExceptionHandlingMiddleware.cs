@@ -1,7 +1,6 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using NovaStore.Modules.Catalog.Application.Exceptions;
-using NovaStore.Modules.Catalog.Domain.Exceptions;
+using NovaStore.BuildingBlocks.Exceptions;
 
 namespace NovaStore.Api.Middleware;
 
@@ -53,6 +52,10 @@ public sealed class ExceptionHandlingMiddleware
 
                 ArgumentException =>
                     (StatusCodes.Status400BadRequest, exception.Message),
+
+                DbUpdateConcurrencyException =>
+                    (StatusCodes.Status409Conflict,
+                     "The resource was modified by another request. Please retry."),
 
                 DbUpdateException dbEx when dbEx.InnerException is SqlException sqlEx &&
                     (sqlEx.Number == 2601 || sqlEx.Number == 2627) =>

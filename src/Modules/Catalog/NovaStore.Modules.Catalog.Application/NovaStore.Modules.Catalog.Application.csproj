@@ -1,6 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\NovaStore.BuildingBlocks\NovaStore.BuildingBlocks.csproj" />
     <ProjectReference Include="..\NovaStore.Modules.Catalog.Domain\NovaStore.Modules.Catalog.Domain.csproj" />
   </ItemGroup>
 

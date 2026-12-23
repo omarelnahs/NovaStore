@@ -1,4 +1,4 @@
-using NovaStore.Modules.Catalog.Application.Exceptions;
+using NovaStore.BuildingBlocks.Exceptions;
 using NovaStore.Modules.Catalog.Application.Interfaces;
 using NovaStore.Modules.Catalog.Application.Interfaces.Repositories;
 
@@ -7,11 +7,11 @@ namespace NovaStore.Modules.Catalog.Application.Features.Products.Commands.Delet
 public sealed class DeleteProductImageHandler
 {
     private readonly IProductRepository _productRepository;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly ICatalogUnitOfWork _unitOfWork;
 
     public DeleteProductImageHandler(
         IProductRepository productRepository,
-        IUnitOfWork unitOfWork)
+        ICatalogUnitOfWork unitOfWork)
     {
         _productRepository = productRepository;
         _unitOfWork = unitOfWork;

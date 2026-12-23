@@ -4,7 +4,7 @@ using NovaStore.Modules.Catalog.Application.Interfaces;
 using NovaStore.Modules.Catalog.Application.Interfaces.Repositories;
 using NovaStore.Modules.Catalog.Domain.Entities;
 
-using NovaStore.Modules.Catalog.Application.Exceptions;
+using NovaStore.BuildingBlocks.Exceptions;
 
 namespace NovaStore.Modules.Catalog.Application.Features.Products.Commands.CreateProduct;
 
@@ -12,12 +12,12 @@ public sealed class CreateProductHandler
 {
     private readonly IProductRepository _productRepository;
     private readonly ICategoryRepository _categoryRepository;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly ICatalogUnitOfWork _unitOfWork;
 
     public CreateProductHandler(
         IProductRepository productRepository,
         ICategoryRepository categoryRepository,
-        IUnitOfWork unitOfWork)
+        ICatalogUnitOfWork unitOfWork)
     {
         _productRepository = productRepository;
         _categoryRepository = categoryRepository;

@@ -3,7 +3,7 @@ using NovaStore.Modules.Catalog.Application.DTOs.Products;
 using NovaStore.Modules.Catalog.Application.Interfaces;
 using NovaStore.Modules.Catalog.Application.Interfaces.Repositories;
 
-using NovaStore.Modules.Catalog.Application.Exceptions;
+using NovaStore.BuildingBlocks.Exceptions;
 
 namespace NovaStore.Modules.Catalog.Application.Features.Products.Commands.UpdateProduct;
 
@@ -11,12 +11,12 @@ public sealed class UpdateProductHandler
 {
     private readonly IProductRepository _productRepository;
     private readonly ICategoryRepository _categoryRepository;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly ICatalogUnitOfWork _unitOfWork;
 
     public UpdateProductHandler(
         IProductRepository productRepository,
         ICategoryRepository categoryRepository,
-        IUnitOfWork unitOfWork)
+        ICatalogUnitOfWork unitOfWork)
     {
         _productRepository = productRepository;
         _categoryRepository = categoryRepository;

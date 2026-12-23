@@ -157,6 +157,15 @@ public sealed class ProductRepository : IProductRepository
         return await query.AnyAsync(cancellationToken);
     }
 
+    public async Task<bool> ExistsVariantByIdAsync(
+        Guid variantId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.ProductVariants
+            .AsNoTracking()
+            .AnyAsync(variant => variant.Id == variantId, cancellationToken);
+    }
+
     public async Task AddAsync(
         Product product,
         CancellationToken cancellationToken = default)

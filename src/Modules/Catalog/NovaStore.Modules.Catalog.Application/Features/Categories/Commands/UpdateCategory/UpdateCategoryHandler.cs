@@ -1,5 +1,5 @@
 using NovaStore.Modules.Catalog.Application.DTOs.Categories;
-using NovaStore.Modules.Catalog.Application.Exceptions;
+using NovaStore.BuildingBlocks.Exceptions;
 using NovaStore.Modules.Catalog.Application.Interfaces;
 using NovaStore.Modules.Catalog.Application.Interfaces.Repositories;
 
@@ -8,11 +8,11 @@ namespace NovaStore.Modules.Catalog.Application.Features.Categories.Commands.Upd
 public sealed class UpdateCategoryHandler
 {
     private readonly ICategoryRepository _categoryRepository;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly ICatalogUnitOfWork _unitOfWork;
 
     public UpdateCategoryHandler(
         ICategoryRepository categoryRepository,
-        IUnitOfWork unitOfWork)
+        ICatalogUnitOfWork unitOfWork)
     {
         _categoryRepository = categoryRepository;
         _unitOfWork = unitOfWork;

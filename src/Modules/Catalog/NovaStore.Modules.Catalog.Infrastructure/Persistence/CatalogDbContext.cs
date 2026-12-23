@@ -4,7 +4,7 @@ using NovaStore.Modules.Catalog.Domain.Entities;
 
 namespace NovaStore.Modules.Catalog.Infrastructure.Persistence;
 
-public sealed class CatalogDbContext : DbContext, IUnitOfWork
+public sealed class CatalogDbContext : DbContext, ICatalogUnitOfWork
 {
     public CatalogDbContext(
         DbContextOptions<CatalogDbContext> options)

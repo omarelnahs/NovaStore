@@ -1,5 +1,5 @@
 using NovaStore.Modules.Catalog.Application.DTOs.Products;
-using NovaStore.Modules.Catalog.Application.Exceptions;
+using NovaStore.BuildingBlocks.Exceptions;
 using NovaStore.Modules.Catalog.Application.Features.Products.Commands.ActivateProduct;
 using NovaStore.Modules.Catalog.Application.Features.Products.Commands.AddProductImage;
 using NovaStore.Modules.Catalog.Application.Features.Products.Commands.AddProductVariant;
@@ -13,7 +13,6 @@ using NovaStore.Modules.Catalog.Application.Features.Products.Commands.UpdatePro
 using NovaStore.Modules.Catalog.Application.Features.Products.Queries.GetAllProducts;
 using NovaStore.Modules.Catalog.Domain.Entities;
 using NovaStore.Modules.Catalog.Domain.Enums;
-using NovaStore.Modules.Catalog.Domain.Exceptions;
 using NovaStore.Modules.Catalog.UnitTests.Fakes;
 
 namespace NovaStore.Modules.Catalog.UnitTests.Application;

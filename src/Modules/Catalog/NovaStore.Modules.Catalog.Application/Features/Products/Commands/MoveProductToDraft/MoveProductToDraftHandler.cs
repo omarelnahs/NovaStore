@@ -6,11 +6,11 @@ namespace NovaStore.Modules.Catalog.Application.Features.Products.Commands.MoveP
 public sealed class MoveProductToDraftHandler
 {
     private readonly IProductRepository _productRepository;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly ICatalogUnitOfWork _unitOfWork;
 
     public MoveProductToDraftHandler(
         IProductRepository productRepository,
-        IUnitOfWork unitOfWork)
+        ICatalogUnitOfWork unitOfWork)
     {
         _productRepository = productRepository;
         _unitOfWork = unitOfWork;

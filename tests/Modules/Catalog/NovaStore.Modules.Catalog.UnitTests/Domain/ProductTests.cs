@@ -1,6 +1,6 @@
 using NovaStore.Modules.Catalog.Domain.Entities;
 using NovaStore.Modules.Catalog.Domain.Enums;
-using NovaStore.Modules.Catalog.Domain.Exceptions;
+using NovaStore.BuildingBlocks.Exceptions;
 
 namespace NovaStore.Modules.Catalog.UnitTests.Domain;
 

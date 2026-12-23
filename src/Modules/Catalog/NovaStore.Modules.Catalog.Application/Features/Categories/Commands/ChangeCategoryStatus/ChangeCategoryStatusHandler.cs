@@ -6,11 +6,11 @@ namespace NovaStore.Modules.Catalog.Application.Features.Categories.Commands.Cha
 public sealed class ChangeCategoryStatusHandler
 {
     private readonly ICategoryRepository _categoryRepository;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly ICatalogUnitOfWork _unitOfWork;
 
     public ChangeCategoryStatusHandler(
         ICategoryRepository categoryRepository,
-        IUnitOfWork unitOfWork)
+        ICatalogUnitOfWork unitOfWork)
     {
         _categoryRepository = categoryRepository;
         _unitOfWork = unitOfWork;

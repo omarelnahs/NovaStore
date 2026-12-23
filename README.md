@@ -34,13 +34,24 @@ The last reported SDK was 10.0.404. Verify installed SDKs and package versions f
 ```text
 NovaStore.slnx
 src/
+  BuildingBlocks/
+    NovaStore.BuildingBlocks/
   Modules/
     Catalog/
       NovaStore.Modules.Catalog.Domain/
       NovaStore.Modules.Catalog.Application/
       NovaStore.Modules.Catalog.Infrastructure/
+    Inventory/
+      NovaStore.Modules.Inventory.Domain/
+      NovaStore.Modules.Inventory.Application/
+      NovaStore.Modules.Inventory.Infrastructure/
   NovaStore.Api/
 tests/
+  Modules/
+    Catalog/
+      NovaStore.Modules.Catalog.UnitTests/
+    Inventory/
+      NovaStore.Modules.Inventory.UnitTests/
 ```
 
 Paths above are a logical overview; inspect the current tree for exact names. `project.tree.txt`, if present, is a historical snapshot and may be stale. Do not treat generated `bin/` or `obj/` files as source.
@@ -72,7 +83,17 @@ This is the last known state from the development walkthrough, not a live reposi
 - Global exception middleware in the API handles `ValidationException`, `ArgumentException`, `NotFoundException`, `ConflictException`, `DomainException`, client cancellation (`499`), and SQL unique index violations (`2601`/`2627` -> `409`), logging 4xx as warnings and 5xx as errors.
 - Template leftovers (`WeatherForecast`) removed and Git initialized with `.gitignore`.
 - `GET /api/categories` and `GET /api/products` support pagination, filtering, search, and sorting and return `PagedResult<T>`.
+- Shared building blocks extracted to `src/BuildingBlocks/NovaStore.BuildingBlocks` (`DomainException`, `ValidationException`, `NotFoundException`, `ConflictException`, `PagedResult<T>`, `IUnitOfWork`), with module-specific unit-of-work marker interfaces (`ICatalogUnitOfWork`, `IInventoryUnitOfWork`).
+- `ExceptionHandlingMiddleware` also maps `DbUpdateConcurrencyException` to `409 Conflict`.
 - Unit test project created at `tests/Modules/Catalog/NovaStore.Modules.Catalog.UnitTests` and added to `NovaStore.slnx` (xUnit + in-memory fakes for Domain & Application handlers). Verified: **44 passed, 0 failed, 0 skipped**.
+
+### Inventory: implemented
+
+- Separate `inventory` SQL schema inside `NovaStoreDb` with `InventoryDbContext` and history table `inventory.__EFMigrationsHistory` (`InitialInventory` migration generated; apply locally with `dotnet ef database update --context InventoryDbContext`).
+- Reservation model: `QuantityOnHand`, `QuantityReserved`, computed `AvailableQuantity = QuantityOnHand - QuantityReserved`, optimistic concurrency via `RowVersion`, `StockReservation` lifecycle (`Active -> Committed | Released | Expired`), and `StockMovement` audit trail.
+- Strict out-of-stock enforcement: reservations exceeding `AvailableQuantity` are rejected with `DomainException` (`409 Conflict`). Stale reservations are auto-expired during new reservation attempts and can also be swept via endpoint.
+- Cross-module variant existence check goes through `IVariantExistenceChecker` (`CatalogVariantExistenceChecker` in API host) with no direct cross-module database access.
+- Unit test project `tests/Modules/Inventory/NovaStore.Modules.Inventory.UnitTests` added to `NovaStore.slnx`. Verified: **16 passed, 0 failed, 0 skipped**.
 
 ### Verified manually in Postman
 
@@ -178,6 +199,16 @@ Local API previously ran at `http://localhost:5112`; check the actual launch out
 | PUT | `/api/products/{productId}/images/{imageId}` | Update product image |
 | PATCH | `/api/products/{productId}/images/{imageId}/primary` | Set image as primary |
 | DELETE | `/api/products/{productId}/images/{imageId}` | Delete product image |
+| GET | `/api/inventory/items` | List stock items (`PagedResult<StockItemDto>`; query: `page`, `pageSize`, `inStockOnly`, `lowStockOnly`) |
+| GET | `/api/inventory/items/{productVariantId}` | Get stock item details with reservations & movements |
+| POST | `/api/inventory/items` | Initialize stock item for a product variant |
+| POST | `/api/inventory/items/{productVariantId}/restock` | Increase stock on hand (`Restock` movement) |
+| PUT | `/api/inventory/items/{productVariantId}/adjust` | Adjust stock on hand & optional low-stock threshold (blocked below reserved) |
+| POST | `/api/inventory/items/{productVariantId}/restore` | Restore stock (e.g. cancelled order; `OrderRestored` movement) |
+| POST | `/api/inventory/reservations` | Reserve stock with TTL (`409` on insufficient stock or duplicate active ref) |
+| POST | `/api/inventory/reservations/{reservationId}/commit` | Commit active non-expired reservation (deducts on-hand & reserved) |
+| POST | `/api/inventory/reservations/{reservationId}/release` | Release active reservation (restores available quantity) |
+| POST | `/api/inventory/reservations/expire-stale` | Sweep and expire all past-due active reservations |
 
 Verify routes against controller attributes before calling them. Product creation returns 201; update and reads return 200; archive returns 204. Missing resources return 404. Product status currently serializes as an integer unless JSON configuration changes.
 
@@ -205,6 +236,7 @@ Example IDs are local test data, not seed data. Existing slugs cannot be reused,
 | `NotFoundException` | 404 |
 | `ConflictException` | 409 |
 | `DomainException` | 409 |
+| `DbUpdateConcurrencyException` | 409 |
 | `DbUpdateException` (SQL `2601` / `2627` unique violation) | 409 |
 | `OperationCanceledException` (client abort) | 499 |
 | Unexpected exception | 500, generic message |

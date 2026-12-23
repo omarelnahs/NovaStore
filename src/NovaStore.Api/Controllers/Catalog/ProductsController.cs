@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using NovaStore.Modules.Catalog.Application.DTOs.Common;
+using NovaStore.BuildingBlocks.Pagination;
 using NovaStore.Modules.Catalog.Application.DTOs.Products;
 using NovaStore.Modules.Catalog.Domain.Enums;
 using NovaStore.Modules.Catalog.Application.Features.Products.Commands.ActivateProduct;

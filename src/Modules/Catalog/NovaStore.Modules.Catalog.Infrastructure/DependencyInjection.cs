@@ -35,7 +35,7 @@ public static class DependencyInjection
         services.AddScoped<IProductRepository, ProductRepository>();
         
         // Unit of Work
-        services.AddScoped<IUnitOfWork>(
+        services.AddScoped<ICatalogUnitOfWork>(
             serviceProvider =>
                 serviceProvider.GetRequiredService<CatalogDbContext>());
 

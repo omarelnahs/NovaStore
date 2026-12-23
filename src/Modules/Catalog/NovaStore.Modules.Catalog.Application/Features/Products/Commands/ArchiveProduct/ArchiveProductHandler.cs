@@ -7,11 +7,11 @@ namespace NovaStore.Modules.Catalog.Application.Features.Products.Commands.Archi
 public sealed class ArchiveProductHandler
 {
     private readonly IProductRepository _productRepository;
-    private readonly IUnitOfWork _unitOfWork;
+    private readonly ICatalogUnitOfWork _unitOfWork;
 
     public ArchiveProductHandler(
         IProductRepository productRepository,
-        IUnitOfWork unitOfWork)
+        ICatalogUnitOfWork unitOfWork)
     {
         _productRepository = productRepository;
         _unitOfWork = unitOfWork;
