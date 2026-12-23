@@ -38,6 +38,12 @@ public sealed class ExceptionHandlingMiddleware
         {
             var (statusCode, message) = exception switch
             {
+                UnauthorizedException =>
+                    (StatusCodes.Status401Unauthorized, exception.Message),
+
+                ForbiddenException =>
+                    (StatusCodes.Status403Forbidden, exception.Message),
+
                 ConflictException =>
                     (StatusCodes.Status409Conflict, exception.Message),
 

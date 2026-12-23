@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NovaStore.BuildingBlocks.Authorization;
 using NovaStore.BuildingBlocks.Pagination;
 using NovaStore.Modules.Inventory.Application.DTOs.Stock;
 using NovaStore.Modules.Inventory.Application.Features.Stock.Commands.AdjustStock;
@@ -16,6 +18,7 @@ namespace NovaStore.Api.Controllers.Inventory;
 
 [ApiController]
 [Route("api/inventory")]
+[Authorize(Roles = RoleNames.Admin)]
 public sealed class InventoryController : ControllerBase
 {
     private readonly GetStockItemsHandler _getStockItemsHandler;

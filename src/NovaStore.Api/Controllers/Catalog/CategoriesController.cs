@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NovaStore.BuildingBlocks.Authorization;
 using NovaStore.Modules.Catalog.Application.DTOs.Categories;
 using NovaStore.BuildingBlocks.Pagination;
 using NovaStore.Modules.Catalog.Application.Features.Categories.Commands.CreateCategory;
@@ -41,6 +43,7 @@ public sealed class CategoriesController : ControllerBase
         _deleteCategoryHandler = deleteCategoryHandler;
     }
 
+    [Authorize(Roles = RoleNames.Admin)]
     [HttpPost]
     public async Task<ActionResult<CategoryDto>> Create(
         [FromBody] CreateCategoryRequest request,
@@ -114,6 +117,7 @@ public sealed class CategoriesController : ControllerBase
 
         return Ok(category);
     }
+    [Authorize(Roles = RoleNames.Admin)]
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(
        Guid id,
@@ -129,6 +133,7 @@ public sealed class CategoriesController : ControllerBase
 
         return Ok(category);
     }
+    [Authorize(Roles = RoleNames.Admin)]
     [HttpPatch("{id:guid}/status")]
     public async Task<IActionResult> ChangeStatus(
         Guid id,
@@ -144,6 +149,7 @@ public sealed class CategoriesController : ControllerBase
 
         return NoContent();
     }
+    [Authorize(Roles = RoleNames.Admin)]
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(
         Guid id,

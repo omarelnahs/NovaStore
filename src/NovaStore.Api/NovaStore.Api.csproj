@@ -20,6 +20,8 @@
     <ProjectReference Include="..\Modules\Catalog\NovaStore.Modules.Catalog.Infrastructure\NovaStore.Modules.Catalog.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Inventory\NovaStore.Modules.Inventory.Application\NovaStore.Modules.Inventory.Application.csproj" />
     <ProjectReference Include="..\Modules\Inventory\NovaStore.Modules.Inventory.Infrastructure\NovaStore.Modules.Inventory.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Identity\NovaStore.Modules.Identity.Application\NovaStore.Modules.Identity.Application.csproj" />
+    <ProjectReference Include="..\Modules\Identity\NovaStore.Modules.Identity.Infrastructure\NovaStore.Modules.Identity.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

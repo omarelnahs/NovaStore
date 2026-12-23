@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NovaStore.BuildingBlocks.Authorization;
 using NovaStore.BuildingBlocks.Pagination;
 using NovaStore.Modules.Catalog.Application.DTOs.Products;
 using NovaStore.Modules.Catalog.Domain.Enums;
@@ -46,6 +48,7 @@ public sealed class ProductsController : ControllerBase
         _archiveProductHandler = archiveProductHandler;
     }
 
+    [Authorize(Roles = RoleNames.Admin)]
     [HttpPost]
     public async Task<ActionResult<ProductDto>> Create(
         [FromBody] CreateProductRequest request,
@@ -121,6 +124,7 @@ public sealed class ProductsController : ControllerBase
         return Ok(product);
     }
 
+    [Authorize(Roles = RoleNames.Admin)]
     [HttpPut("{id:guid}")]
     public async Task<ActionResult<ProductDto>> Update(
         Guid id,
@@ -137,6 +141,7 @@ public sealed class ProductsController : ControllerBase
         return Ok(product);
     }
 
+    [Authorize(Roles = RoleNames.Admin)]
     [HttpPatch("{id:guid}/activate")]
     public async Task<IActionResult> Activate(
         Guid id,
@@ -152,6 +157,7 @@ public sealed class ProductsController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = RoleNames.Admin)]
     [HttpPatch("{id:guid}/draft")]
     public async Task<IActionResult> MoveToDraft(
         Guid id,
@@ -167,6 +173,7 @@ public sealed class ProductsController : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Roles = RoleNames.Admin)]
     [HttpPatch("{id:guid}/archive")]
     public async Task<IActionResult> Archive(
         Guid id,

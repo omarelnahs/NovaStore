@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NovaStore.BuildingBlocks.Authorization;
 using NovaStore.Modules.Catalog.Application.DTOs.Products;
 using NovaStore.Modules.Catalog.Application.Features.Products.Commands.AddProductVariant;
 using NovaStore.Modules.Catalog.Application.Features.Products.Commands.ChangeProductVariantStatus;
@@ -9,6 +11,7 @@ namespace NovaStore.Api.Controllers.Catalog;
 
 [ApiController]
 [Route("api/products/{productId:guid}/variants")]
+[Authorize(Roles = RoleNames.Admin)]
 public sealed class ProductVariantsController : ControllerBase
 {
     private readonly AddProductVariantHandler _addProductVariantHandler;

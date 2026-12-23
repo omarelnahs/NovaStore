@@ -45,6 +45,10 @@ src/
       NovaStore.Modules.Inventory.Domain/
       NovaStore.Modules.Inventory.Application/
       NovaStore.Modules.Inventory.Infrastructure/
+    Identity/
+      NovaStore.Modules.Identity.Domain/
+      NovaStore.Modules.Identity.Application/
+      NovaStore.Modules.Identity.Infrastructure/
   NovaStore.Api/
 tests/
   Modules/
@@ -52,6 +56,8 @@ tests/
       NovaStore.Modules.Catalog.UnitTests/
     Inventory/
       NovaStore.Modules.Inventory.UnitTests/
+    Identity/
+      NovaStore.Modules.Identity.UnitTests/
 ```
 
 Paths above are a logical overview; inspect the current tree for exact names. `project.tree.txt`, if present, is a historical snapshot and may be stale. Do not treat generated `bin/` or `obj/` files as source.
@@ -83,7 +89,7 @@ This is the last known state from the development walkthrough, not a live reposi
 - Global exception middleware in the API handles `ValidationException`, `ArgumentException`, `NotFoundException`, `ConflictException`, `DomainException`, client cancellation (`499`), and SQL unique index violations (`2601`/`2627` -> `409`), logging 4xx as warnings and 5xx as errors.
 - Template leftovers (`WeatherForecast`) removed and Git initialized with `.gitignore`.
 - `GET /api/categories` and `GET /api/products` support pagination, filtering, search, and sorting and return `PagedResult<T>`.
-- Shared building blocks extracted to `src/BuildingBlocks/NovaStore.BuildingBlocks` (`DomainException`, `ValidationException`, `NotFoundException`, `ConflictException`, `PagedResult<T>`, `IUnitOfWork`), with module-specific unit-of-work marker interfaces (`ICatalogUnitOfWork`, `IInventoryUnitOfWork`).
+- Shared building blocks extracted to `src/BuildingBlocks/NovaStore.BuildingBlocks` (`DomainException`, `ValidationException`, `NotFoundException`, `ConflictException`, `UnauthorizedException`, `ForbiddenException`, `PagedResult<T>`, `IUnitOfWork`, `RoleNames`, `ICurrentUser`), with module-specific unit-of-work marker interfaces (`ICatalogUnitOfWork`, `IInventoryUnitOfWork`, `IIdentityUnitOfWork`).
 - `ExceptionHandlingMiddleware` also maps `DbUpdateConcurrencyException` to `409 Conflict`.
 - Unit test project created at `tests/Modules/Catalog/NovaStore.Modules.Catalog.UnitTests` and added to `NovaStore.slnx` (xUnit + in-memory fakes for Domain & Application handlers). Verified: **44 passed, 0 failed, 0 skipped**.
 
@@ -94,6 +100,16 @@ This is the last known state from the development walkthrough, not a live reposi
 - Strict out-of-stock enforcement: reservations exceeding `AvailableQuantity` are rejected with `DomainException` (`409 Conflict`). Stale reservations are auto-expired during new reservation attempts and can also be swept via endpoint.
 - Cross-module variant existence check goes through `IVariantExistenceChecker` (`CatalogVariantExistenceChecker` in API host) with no direct cross-module database access.
 - Unit test project `tests/Modules/Inventory/NovaStore.Modules.Inventory.UnitTests` added to `NovaStore.slnx`. Verified: **16 passed, 0 failed, 0 skipped**.
+
+### Identity: implemented
+
+- Separate `identity` SQL schema inside `NovaStoreDb` with `IdentityDbContext` and history table `identity.__EFMigrationsHistory` (`InitialIdentity` migration generated; apply locally with `dotnet ef database update --context IdentityDbContext`).
+- Two roles: `Customer` (`0`) and `Admin` (`1`). Catalog `GET` endpoints are public; Catalog mutations (`POST`/`PUT`/`PATCH`/`DELETE`), `InventoryController`, and `UsersController` require `Admin`. `ICurrentUser` supports optional authentication for future Guest Checkout.
+- PBKDF2-SHA512 password hashing (`Pbkdf2PasswordHasher`) + short-lived JWT Access Tokens (`Microsoft.IdentityModel.JsonWebTokens`) + DB-backed revocable/rotatable SHA-256-hashed Refresh Tokens.
+- Custom `JwtAuthenticationHandler` wired in `NovaStore.Api` returning unified `401`/`403` JSON responses.
+- Development-only Admin seeder (`IdentityDataSeeder`, configured via `AdminSeed` in `appsettings.Development.json`; skips gracefully if Identity migrations are not applied yet).
+- Default dev Admin credentials (change in production!): `admin@novastore.local` / `Admin123!ChangeMe`.
+- Unit test project `tests/Modules/Identity/NovaStore.Modules.Identity.UnitTests` added to `NovaStore.slnx`. Verified: **18 passed, 0 failed, 0 skipped**.
 
 ### Verified manually in Postman
 
@@ -209,6 +225,15 @@ Local API previously ran at `http://localhost:5112`; check the actual launch out
 | POST | `/api/inventory/reservations/{reservationId}/commit` | Commit active non-expired reservation (deducts on-hand & reserved) |
 | POST | `/api/inventory/reservations/{reservationId}/release` | Release active reservation (restores available quantity) |
 | POST | `/api/inventory/reservations/expire-stale` | Sweep and expire all past-due active reservations |
+| POST | `/api/auth/register` | Register a new Customer (public; returns access & refresh tokens) |
+| POST | `/api/auth/login` | Login with email/password (public; returns access & refresh tokens) |
+| POST | `/api/auth/refresh` | Rotate refresh token & issue new access token (public) |
+| POST | `/api/auth/logout` | Revoke refresh token (public, idempotent) |
+| GET | `/api/auth/me` | Get current authenticated user profile (`[Authorize]`) |
+| GET | `/api/users` | List users (`PagedResult<UserDto>`, `Admin` only) |
+| GET | `/api/users/{id}` | Get user by ID (`Admin` only) |
+| PATCH | `/api/users/{id}/role` | Change user role (`Admin` only; blocks self-role-change) |
+| PATCH | `/api/users/{id}/status` | Activate/deactivate user (`Admin` only; deactivating revokes all refresh tokens) |
 
 Verify routes against controller attributes before calling them. Product creation returns 201; update and reads return 200; archive returns 204. Missing resources return 404. Product status currently serializes as an integer unless JSON configuration changes.
 
@@ -233,6 +258,8 @@ Example IDs are local test data, not seed data. Existing slugs cannot be reused,
 |---|---|
 | `ValidationException` | 400 |
 | `ArgumentException` | 400 |
+| `UnauthorizedException` | 401 |
+| `ForbiddenException` | 403 |
 | `NotFoundException` | 404 |
 | `ConflictException` | 409 |
 | `DomainException` | 409 |

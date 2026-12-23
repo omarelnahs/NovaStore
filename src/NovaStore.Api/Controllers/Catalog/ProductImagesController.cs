@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NovaStore.BuildingBlocks.Authorization;
 using NovaStore.Modules.Catalog.Application.DTOs.Products;
 using NovaStore.Modules.Catalog.Application.Features.Products.Commands.AddProductImage;
 using NovaStore.Modules.Catalog.Application.Features.Products.Commands.DeleteProductImage;
@@ -9,6 +11,7 @@ namespace NovaStore.Api.Controllers.Catalog;
 
 [ApiController]
 [Route("api/products/{productId:guid}/images")]
+[Authorize(Roles = RoleNames.Admin)]
 public sealed class ProductImagesController : ControllerBase
 {
     private readonly AddProductImageHandler _addProductImageHandler;

@@ -16,6 +16,11 @@
     <Project Path="src/Modules/Inventory/NovaStore.Modules.Inventory.Domain/NovaStore.Modules.Inventory.Domain.csproj" />
     <Project Path="src/Modules/Inventory/NovaStore.Modules.Inventory.Infrastructure/NovaStore.Modules.Inventory.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/NovaStore.Modules.Identity.Application/NovaStore.Modules.Identity.Application.csproj" />
+    <Project Path="src/Modules/Identity/NovaStore.Modules.Identity.Domain/NovaStore.Modules.Identity.Domain.csproj" />
+    <Project Path="src/Modules/Identity/NovaStore.Modules.Identity.Infrastructure/NovaStore.Modules.Identity.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/tests/Modules/" />
   <Folder Name="/tests/Modules/Catalog/">
@@ -23,5 +28,8 @@
   </Folder>
   <Folder Name="/tests/Modules/Inventory/">
     <Project Path="tests/Modules/Inventory/NovaStore.Modules.Inventory.UnitTests/NovaStore.Modules.Inventory.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Modules/Identity/">
+    <Project Path="tests/Modules/Identity/NovaStore.Modules.Identity.UnitTests/NovaStore.Modules.Identity.UnitTests.csproj" />
   </Folder>
 </Solution>
