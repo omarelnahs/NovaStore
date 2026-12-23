@@ -1,0 +1,659 @@
+Folder PATH listing
+Volume serial number is 9885-7BBE
+C:.
+|   NovaStore.slnx
+|   project.tree.txt
+|   
++---src
+|   +---Modules
+|   |   \---Catalog
+|   |       +---NovaStore.Modules.Catalog.Application
+|   |       |   |   DependencyInjection.cs
+|   |       |   |   NovaStore.Modules.Catalog.Application.csproj
+|   |       |   |   
+|   |       |   +---bin
+|   |       |   |   \---Debug
+|   |       |   |       \---net10.0
+|   |       |   |               NovaStore.Modules.Catalog.Application.deps.json
+|   |       |   |               NovaStore.Modules.Catalog.Application.dll
+|   |       |   |               NovaStore.Modules.Catalog.Application.pdb
+|   |       |   |               NovaStore.Modules.Catalog.Domain.dll
+|   |       |   |               NovaStore.Modules.Catalog.Domain.pdb
+|   |       |   |               
+|   |       |   +---DTOs
+|   |       |   |   +---Categories
+|   |       |   |   |       CategoryDto.cs
+|   |       |   |   |       CreateCategoryRequest.cs
+|   |       |   |   |       UpdateCategoryRequest.cs
+|   |       |   |   |       
+|   |       |   |   \---Products
+|   |       |   |           CreateProductRequest.cs
+|   |       |   |           ProductDto.cs
+|   |       |   |           UpdateProductRequest.cs
+|   |       |   |           
+|   |       |   +---Features
+|   |       |   |   +---Categories
+|   |       |   |   |       ChangeCategoryStatusCommand.cs
+|   |       |   |   |       ChangeCategoryStatusHandler.cs
+|   |       |   |   |       CreateCategoryCommand.cs
+|   |       |   |   |       CreateCategoryHandler.cs
+|   |       |   |   |       DeleteCategoryCommand.cs
+|   |       |   |   |       DeleteCategoryHandler.cs
+|   |       |   |   |       DeleteCategoryResult.cs
+|   |       |   |   |       GetAllCategoriesHandler.cs
+|   |       |   |   |       GetAllCategoriesQuery.cs
+|   |       |   |   |       GetCategoryByIdHandler.cs
+|   |       |   |   |       GetCategoryByIdQuery.cs
+|   |       |   |   |       GetCategoryBySlugHandler.cs
+|   |       |   |   |       GetCategoryBySlugQuery.cs
+|   |       |   |   |       UpdateCategoryCommand.cs
+|   |       |   |   |       UpdateCategoryHandler.cs
+|   |       |   |   |       
+|   |       |   |   \---Products
+|   |       |   +---Interfaces
+|   |       |   |   \---Repositories
+|   |       |   |           ICategoryRepository.cs
+|   |       |   |           IProductRepository.cs
+|   |       |   |           IUnitOfWork.cs
+|   |       |   |           
+|   |       |   \---obj
+|   |       |       |   NovaStore.Modules.Catalog.Application.csproj.nuget.dgspec.json
+|   |       |       |   NovaStore.Modules.Catalog.Application.csproj.nuget.g.props
+|   |       |       |   NovaStore.Modules.Catalog.Application.csproj.nuget.g.targets
+|   |       |       |   project.assets.json
+|   |       |       |   project.nuget.cache
+|   |       |       |   
+|   |       |       \---Debug
+|   |       |           \---net10.0
+|   |       |               |   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+|   |       |               |   NovaStor.E44EC304.Up2Date
+|   |       |               |   NovaStore.Modules.Catalog.Application.AssemblyInfo.cs
+|   |       |               |   NovaStore.Modules.Catalog.Application.AssemblyInfoInputs.cache
+|   |       |               |   NovaStore.Modules.Catalog.Application.assets.cache
+|   |       |               |   NovaStore.Modules.Catalog.Application.csproj.AssemblyReference.cache
+|   |       |               |   NovaStore.Modules.Catalog.Application.csproj.CoreCompileInputs.cache
+|   |       |               |   NovaStore.Modules.Catalog.Application.csproj.FileListAbsolute.txt
+|   |       |               |   NovaStore.Modules.Catalog.Application.csproj.lscache.stamp
+|   |       |               |   NovaStore.Modules.Catalog.Application.dll
+|   |       |               |   NovaStore.Modules.Catalog.Application.GeneratedMSBuildEditorConfig.editorconfig
+|   |       |               |   NovaStore.Modules.Catalog.Application.GlobalUsings.g.cs
+|   |       |               |   NovaStore.Modules.Catalog.Application.pdb
+|   |       |               |   
+|   |       |               +---ref
+|   |       |               |       NovaStore.Modules.Catalog.Application.dll
+|   |       |               |       
+|   |       |               \---refint
+|   |       |                       NovaStore.Modules.Catalog.Application.dll
+|   |       |                       
+|   |       +---NovaStore.Modules.Catalog.Domain
+|   |       |   |   NovaStore.Modules.Catalog.Domain.csproj
+|   |       |   |   
+|   |       |   +---bin
+|   |       |   |   \---Debug
+|   |       |   |       \---net10.0
+|   |       |   |               NovaStore.Modules.Catalog.Domain.deps.json
+|   |       |   |               NovaStore.Modules.Catalog.Domain.dll
+|   |       |   |               NovaStore.Modules.Catalog.Domain.pdb
+|   |       |   |               
+|   |       |   +---Entities
+|   |       |   |       Category.cs
+|   |       |   |       Product.cs
+|   |       |   |       ProductImage.cs
+|   |       |   |       ProductStatus.cs
+|   |       |   |       ProductVariant.cs
+|   |       |   |       ProductVariantOption.cs
+|   |       |   |       
+|   |       |   \---obj
+|   |       |       |   NovaStore.Modules.Catalog.Domain.csproj.nuget.dgspec.json
+|   |       |       |   NovaStore.Modules.Catalog.Domain.csproj.nuget.g.props
+|   |       |       |   NovaStore.Modules.Catalog.Domain.csproj.nuget.g.targets
+|   |       |       |   project.assets.json
+|   |       |       |   project.nuget.cache
+|   |       |       |   
+|   |       |       \---Debug
+|   |       |           \---net10.0
+|   |       |               |   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+|   |       |               |   NovaStore.Modules.Catalog.Domain.AssemblyInfo.cs
+|   |       |               |   NovaStore.Modules.Catalog.Domain.AssemblyInfoInputs.cache
+|   |       |               |   NovaStore.Modules.Catalog.Domain.assets.cache
+|   |       |               |   NovaStore.Modules.Catalog.Domain.csproj.CoreCompileInputs.cache
+|   |       |               |   NovaStore.Modules.Catalog.Domain.csproj.FileListAbsolute.txt
+|   |       |               |   NovaStore.Modules.Catalog.Domain.csproj.lscache.stamp
+|   |       |               |   NovaStore.Modules.Catalog.Domain.dll
+|   |       |               |   NovaStore.Modules.Catalog.Domain.GeneratedMSBuildEditorConfig.editorconfig
+|   |       |               |   NovaStore.Modules.Catalog.Domain.GlobalUsings.g.cs
+|   |       |               |   NovaStore.Modules.Catalog.Domain.pdb
+|   |       |               |   
+|   |       |               +---ref
+|   |       |               |       NovaStore.Modules.Catalog.Domain.dll
+|   |       |               |       
+|   |       |               \---refint
+|   |       |                       NovaStore.Modules.Catalog.Domain.dll
+|   |       |                       
+|   |       \---NovaStore.Modules.Catalog.Infrastructure
+|   |           |   DependencyInjection.cs
+|   |           |   NovaStore.Modules.Catalog.Infrastructure.csproj
+|   |           |   
+|   |           +---bin
+|   |           |   \---Debug
+|   |           |       \---net10.0
+|   |           |           |   NovaStore.Modules.Catalog.Application.dll
+|   |           |           |   NovaStore.Modules.Catalog.Application.pdb
+|   |           |           |   NovaStore.Modules.Catalog.Domain.dll
+|   |           |           |   NovaStore.Modules.Catalog.Domain.pdb
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.deps.json
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.dll
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.pdb
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.runtimeconfig.json
+|   |           |           |   
+|   |           |           +---BuildHost-net472
+|   |           |           |   |   Microsoft.Build.Locator.dll
+|   |           |           |   |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe
+|   |           |           |   |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+|   |           |           |   |   Microsoft.IO.Redist.dll
+|   |           |           |   |   Newtonsoft.Json.dll
+|   |           |           |   |   System.Buffers.dll
+|   |           |           |   |   System.Collections.Immutable.dll
+|   |           |           |   |   System.CommandLine.dll
+|   |           |           |   |   System.Memory.dll
+|   |           |           |   |   System.Numerics.Vectors.dll
+|   |           |           |   |   System.Runtime.CompilerServices.Unsafe.dll
+|   |           |           |   |   System.Threading.Tasks.Extensions.dll
+|   |           |           |   |   
+|   |           |           |   +---cs
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---de
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---es
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---fr
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---it
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---ja
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---ko
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---pl
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---pt-BR
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---ru
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---tr
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   +---zh-Hans
+|   |           |           |   |       System.CommandLine.resources.dll
+|   |           |           |   |       
+|   |           |           |   \---zh-Hant
+|   |           |           |           System.CommandLine.resources.dll
+|   |           |           |           
+|   |           |           \---BuildHost-netcore
+|   |           |               |   Microsoft.Build.Locator.dll
+|   |           |               |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+|   |           |               |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+|   |           |               |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll.config
+|   |           |               |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+|   |           |               |   Newtonsoft.Json.dll
+|   |           |               |   System.Collections.Immutable.dll
+|   |           |               |   System.CommandLine.dll
+|   |           |               |   
+|   |           |               +---cs
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---de
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---es
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---fr
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---it
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---ja
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---ko
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---pl
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---pt-BR
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---ru
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---tr
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               +---zh-Hans
+|   |           |               |       System.CommandLine.resources.dll
+|   |           |               |       
+|   |           |               \---zh-Hant
+|   |           |                       System.CommandLine.resources.dll
+|   |           |                       
+|   |           +---obj
+|   |           |   |   NovaStore.Modules.Catalog.Infrastructure.csproj.nuget.dgspec.json
+|   |           |   |   NovaStore.Modules.Catalog.Infrastructure.csproj.nuget.g.props
+|   |           |   |   NovaStore.Modules.Catalog.Infrastructure.csproj.nuget.g.targets
+|   |           |   |   project.assets.json
+|   |           |   |   project.nuget.cache
+|   |           |   |   
+|   |           |   \---Debug
+|   |           |       \---net10.0
+|   |           |           |   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+|   |           |           |   NovaStor.B20A48D9.Up2Date
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.AssemblyInfo.cs
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.AssemblyInfoInputs.cache
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.assets.cache
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.csproj.AssemblyReference.cache
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.csproj.CoreCompileInputs.cache
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.csproj.FileListAbsolute.txt
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.csproj.lscache.stamp
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.dll
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.genruntimeconfig.cache
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.GlobalUsings.g.cs
+|   |           |           |   NovaStore.Modules.Catalog.Infrastructure.pdb
+|   |           |           |   
+|   |           |           +---ref
+|   |           |           |       NovaStore.Modules.Catalog.Infrastructure.dll
+|   |           |           |       
+|   |           |           \---refint
+|   |           |                   NovaStore.Modules.Catalog.Infrastructure.dll
+|   |           |                   
+|   |           +---Persistence
+|   |           |   |   CatalogDbContext.cs
+|   |           |   |   
+|   |           |   +---Configurations
+|   |           |   |       CategoryConfiguration.cs
+|   |           |   |       ProductConfiguration.cs
+|   |           |   |       ProductImageConfiguration.cs
+|   |           |   |       ProductVariantConfiguration.cs
+|   |           |   |       ProductVariantOptionConfiguration.cs
+|   |           |   |       
+|   |           |   \---Migrations
+|   |           |           20261129013601_InitialCatalog.cs
+|   |           |           20261129013601_InitialCatalog.Designer.cs
+|   |           |           CatalogDbContextModelSnapshot.cs
+|   |           |           
+|   |           \---Repositories
+|   |                   CategoryRepository.cs
+|   |                   ProductRepository.cs
+|   |                   
+|   \---NovaStore.Api
+|       |   appsettings.Development.json
+|       |   appsettings.json
+|       |   NovaStore.Api.csproj
+|       |   NovaStore.Api.csproj.user
+|       |   NovaStore.Api.http
+|       |   Program.cs
+|       |   WeatherForecast.cs
+|       |   
+|       +---bin
+|       |   \---Debug
+|       |       \---net10.0
+|       |           |   appsettings.Development.json
+|       |           |   appsettings.json
+|       |           |   Azure.Core.dll
+|       |           |   Azure.Identity.dll
+|       |           |   Humanizer.dll
+|       |           |   Microsoft.AspNetCore.OpenApi.dll
+|       |           |   Microsoft.Bcl.AsyncInterfaces.dll
+|       |           |   Microsoft.Bcl.Cryptography.dll
+|       |           |   Microsoft.Build.dll
+|       |           |   Microsoft.Build.Framework.dll
+|       |           |   Microsoft.Build.Tasks.Core.dll
+|       |           |   Microsoft.Build.Utilities.Core.dll
+|       |           |   Microsoft.CodeAnalysis.CSharp.dll
+|       |           |   Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+|       |           |   Microsoft.CodeAnalysis.dll
+|       |           |   Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
+|       |           |   Microsoft.CodeAnalysis.Workspaces.dll
+|       |           |   Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+|       |           |   Microsoft.Data.SqlClient.dll
+|       |           |   Microsoft.EntityFrameworkCore.Abstractions.dll
+|       |           |   Microsoft.EntityFrameworkCore.Design.dll
+|       |           |   Microsoft.EntityFrameworkCore.dll
+|       |           |   Microsoft.EntityFrameworkCore.Relational.dll
+|       |           |   Microsoft.EntityFrameworkCore.SqlServer.dll
+|       |           |   Microsoft.Extensions.DependencyModel.dll
+|       |           |   Microsoft.Identity.Client.dll
+|       |           |   Microsoft.Identity.Client.Extensions.Msal.dll
+|       |           |   Microsoft.IdentityModel.Abstractions.dll
+|       |           |   Microsoft.IdentityModel.JsonWebTokens.dll
+|       |           |   Microsoft.IdentityModel.Logging.dll
+|       |           |   Microsoft.IdentityModel.Protocols.dll
+|       |           |   Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+|       |           |   Microsoft.IdentityModel.Tokens.dll
+|       |           |   Microsoft.NET.StringTools.dll
+|       |           |   Microsoft.OpenApi.dll
+|       |           |   Microsoft.SqlServer.Server.dll
+|       |           |   Mono.TextTemplating.dll
+|       |           |   Newtonsoft.Json.dll
+|       |           |   NovaStore.Api.deps.json
+|       |           |   NovaStore.Api.dll
+|       |           |   NovaStore.Api.exe
+|       |           |   NovaStore.Api.pdb
+|       |           |   NovaStore.Api.runtimeconfig.json
+|       |           |   NovaStore.Api.staticwebassets.endpoints.json
+|       |           |   NovaStore.Modules.Catalog.Application.dll
+|       |           |   NovaStore.Modules.Catalog.Application.pdb
+|       |           |   NovaStore.Modules.Catalog.Domain.dll
+|       |           |   NovaStore.Modules.Catalog.Domain.pdb
+|       |           |   NovaStore.Modules.Catalog.Infrastructure.dll
+|       |           |   NovaStore.Modules.Catalog.Infrastructure.pdb
+|       |           |   System.ClientModel.dll
+|       |           |   System.CodeDom.dll
+|       |           |   System.Composition.AttributedModel.dll
+|       |           |   System.Composition.Convention.dll
+|       |           |   System.Composition.Hosting.dll
+|       |           |   System.Composition.Runtime.dll
+|       |           |   System.Composition.TypedParts.dll
+|       |           |   System.Configuration.ConfigurationManager.dll
+|       |           |   System.Formats.Nrbf.dll
+|       |           |   System.IdentityModel.Tokens.Jwt.dll
+|       |           |   System.Memory.Data.dll
+|       |           |   System.Reflection.MetadataLoadContext.dll
+|       |           |   System.Resources.Extensions.dll
+|       |           |   System.Security.Cryptography.ProtectedData.dll
+|       |           |   System.Security.Permissions.dll
+|       |           |   System.Windows.Extensions.dll
+|       |           |   
+|       |           +---BuildHost-net472
+|       |           |   |   Microsoft.Build.Locator.dll
+|       |           |   |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe
+|       |           |   |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+|       |           |   |   Microsoft.IO.Redist.dll
+|       |           |   |   Newtonsoft.Json.dll
+|       |           |   |   System.Buffers.dll
+|       |           |   |   System.Collections.Immutable.dll
+|       |           |   |   System.CommandLine.dll
+|       |           |   |   System.Memory.dll
+|       |           |   |   System.Numerics.Vectors.dll
+|       |           |   |   System.Runtime.CompilerServices.Unsafe.dll
+|       |           |   |   System.Threading.Tasks.Extensions.dll
+|       |           |   |   
+|       |           |   +---cs
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---de
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---es
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---fr
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---it
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---ja
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---ko
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---pl
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---pt-BR
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---ru
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---tr
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---zh-Hans
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   \---zh-Hant
+|       |           |           System.CommandLine.resources.dll
+|       |           |           
+|       |           +---BuildHost-netcore
+|       |           |   |   Microsoft.Build.Locator.dll
+|       |           |   |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+|       |           |   |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+|       |           |   |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll.config
+|       |           |   |   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+|       |           |   |   Newtonsoft.Json.dll
+|       |           |   |   System.Collections.Immutable.dll
+|       |           |   |   System.CommandLine.dll
+|       |           |   |   
+|       |           |   +---cs
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---de
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---es
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---fr
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---it
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---ja
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---ko
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---pl
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---pt-BR
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---ru
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---tr
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   +---zh-Hans
+|       |           |   |       System.CommandLine.resources.dll
+|       |           |   |       
+|       |           |   \---zh-Hant
+|       |           |           System.CommandLine.resources.dll
+|       |           |           
+|       |           +---cs
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---de
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---es
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---fr
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---it
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---ja
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---ko
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---pl
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---pt-BR
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---ru
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---runtimes
+|       |           |   +---unix
+|       |           |   |   \---lib
+|       |           |   |       \---net9.0
+|       |           |   |               Microsoft.Data.SqlClient.dll
+|       |           |   |               
+|       |           |   +---win
+|       |           |   |   \---lib
+|       |           |   |       \---net9.0
+|       |           |   |               Microsoft.Data.SqlClient.dll
+|       |           |   |               System.Windows.Extensions.dll
+|       |           |   |               
+|       |           |   +---win-arm64
+|       |           |   |   \---native
+|       |           |   |           Microsoft.Data.SqlClient.SNI.dll
+|       |           |   |           
+|       |           |   +---win-x64
+|       |           |   |   \---native
+|       |           |   |           Microsoft.Data.SqlClient.SNI.dll
+|       |           |   |           
+|       |           |   \---win-x86
+|       |           |       \---native
+|       |           |               Microsoft.Data.SqlClient.SNI.dll
+|       |           |               
+|       |           +---tr
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           +---zh-Hans
+|       |           |       Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |           |       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |           |       Microsoft.CodeAnalysis.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |           |       Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |           |       Microsoft.Data.SqlClient.resources.dll
+|       |           |       
+|       |           \---zh-Hant
+|       |                   Microsoft.CodeAnalysis.CSharp.resources.dll
+|       |                   Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+|       |                   Microsoft.CodeAnalysis.resources.dll
+|       |                   Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+|       |                   Microsoft.CodeAnalysis.Workspaces.resources.dll
+|       |                   Microsoft.Data.SqlClient.resources.dll
+|       |                   
+|       +---Controllers
+|       |   |   WeatherForecastController.cs
+|       |   |   
+|       |   \---Catalog
+|       |           CategoriesController.cs
+|       |           
+|       +---obj
+|       |   |   NovaStore.Api.csproj.nuget.dgspec.json
+|       |   |   NovaStore.Api.csproj.nuget.g.props
+|       |   |   NovaStore.Api.csproj.nuget.g.targets
+|       |   |   project.assets.json
+|       |   |   project.nuget.cache
+|       |   |   
+|       |   \---Debug
+|       |       \---net10.0
+|       |           |   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+|       |           |   apphost.exe
+|       |           |   NovaStor.69A2911F.Up2Date
+|       |           |   NovaStore.Api.AssemblyInfo.cs
+|       |           |   NovaStore.Api.AssemblyInfoInputs.cache
+|       |           |   NovaStore.Api.assets.cache
+|       |           |   NovaStore.Api.csproj.AssemblyReference.cache
+|       |           |   NovaStore.Api.csproj.CoreCompileInputs.cache
+|       |           |   NovaStore.Api.csproj.FileListAbsolute.txt
+|       |           |   NovaStore.Api.csproj.lscache.stamp
+|       |           |   NovaStore.Api.dll
+|       |           |   NovaStore.Api.GeneratedMSBuildEditorConfig.editorconfig
+|       |           |   NovaStore.Api.genruntimeconfig.cache
+|       |           |   NovaStore.Api.GlobalUsings.g.cs
+|       |           |   NovaStore.Api.MvcApplicationPartsAssemblyInfo.cache
+|       |           |   NovaStore.Api.MvcApplicationPartsAssemblyInfo.cs
+|       |           |   NovaStore.Api.pdb
+|       |           |   rjsmcshtml.dswa.cache.json
+|       |           |   rjsmrazor.dswa.cache.json
+|       |           |   rpswa.dswa.cache.json
+|       |           |   staticwebassets.build.endpoints.json
+|       |           |   staticwebassets.build.json
+|       |           |   staticwebassets.build.json.cache
+|       |           |   swae.build.ex.cache
+|       |           |   
+|       |           +---ref
+|       |           |       NovaStore.Api.dll
+|       |           |       
+|       |           +---refint
+|       |           |       NovaStore.Api.dll
+|       |           |       
+|       |           \---staticwebassets
+|       \---Properties
+|               launchSettings.json
+|               
+\---tests

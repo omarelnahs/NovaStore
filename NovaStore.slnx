@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NovaStore.Api/NovaStore.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Catalog/">
+    <Project Path="src/Modules/Catalog/NovaStore.Modules.Catalog.Application/NovaStore.Modules.Catalog.Application.csproj" />
+    <Project Path="src/Modules/Catalog/NovaStore.Modules.Catalog.Domain/NovaStore.Modules.Catalog.Domain.csproj" />
+    <Project Path="src/Modules/Catalog/NovaStore.Modules.Catalog.Infrastructure/NovaStore.Modules.Catalog.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Modules/" />
+  <Folder Name="/tests/Modules/Catalog/">
+    <Project Path="tests/Modules/Catalog/NovaStore.Modules.Catalog.UnitTests/NovaStore.Modules.Catalog.UnitTests.csproj" />
+  </Folder>
+</Solution>
